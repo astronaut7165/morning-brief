@@ -13,13 +13,14 @@
 set -uo pipefail
 
 online() {
-  # 최대 $1초 동안 10초 간격으로 확인. sleep 은 잠자기 동안 멈추므로 벽시계로 잰다
-  local deadline=$(( $(date +%s) + $1 ))
-  while :; do
+  # 10초 간격으로 최대 $1번 확인. sleep 은 잠자기 동안 멈추므로 '깨어 있는 시간'으로 센다:
+  # 다크 웨이크에서 시작해 잠들어도 기다리던 중이면, Mac 을 여는 순간 이어서 확인하고 바로 실행한다
+  local i
+  for (( i = 1; i <= $1; i++ )); do
     curl -fsS -o /dev/null --max-time 10 https://github.com 2>/dev/null && return 0
-    [ "$(date +%s)" -ge "$deadline" ] && return 1
-    sleep 10
+    (( i < $1 )) && sleep 10
   done
+  return 1
 }
 
 run() {
@@ -36,7 +37,7 @@ run() {
       [[ "$(date +%H%M)" < "${BRIEF_AT/:/}" ]] && exit 0
       [ "$(cat "$done_file" 2>/dev/null)" = "$today" ] && exit 0
     fi
-    if ! online 120; then
+    if ! online 12; then
       echo "$(date '+%F %T') 인터넷 연결이 없어 건너뜁니다${BRIEF_AT:+ — 15분 뒤 다시 시도}"
       exit 0
     fi
