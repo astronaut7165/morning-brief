@@ -145,6 +145,7 @@ class Briefing:
     info: BriefInfo = field(default_factory=BriefInfo)
     market: Market | None = None
     outlook: Outlook = field(default_factory=Outlook)
+    edition: str = ""  # 회차 'HH:MM' (하루 여러 번 도는 브리핑)
 
     @property
     def used_llm(self) -> bool:

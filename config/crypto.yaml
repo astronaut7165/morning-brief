@@ -10,6 +10,8 @@ brief:
   prompt: crypto              # 분석 방식 (시장을 읽는 눈 + 단기·장기 시선)
   analysis_title: 🔎 시장을 읽는 눈
   analysis_subtitle: 오늘 시장을 어떤 눈으로 볼까
+  # 하루 회차 (KST, 따옴표 필수). 회차마다 그 시각 시세 + 앞 회차 이후의 새 소식
+  schedule: ["07:00", "13:00", "21:00"]
 
 # 시세를 볼 코인. coingecko 는 CoinGecko id, upbit 는 업비트 원화 마켓 코드
 coins:

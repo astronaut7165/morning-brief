@@ -24,7 +24,16 @@ import requests
 
 import market as mk
 from analyzer import VIEW_ARROWS, Briefing, Pick
-from archiver import OUTLOOK_TITLE, analysis_heading, coin_name, published_label, refs_label, title_line, view_label
+from archiver import (
+    NO_PICKS,
+    OUTLOOK_TITLE,
+    analysis_heading,
+    coin_name,
+    published_label,
+    refs_label,
+    title_line,
+    view_label,
+)
 
 log = logging.getLogger(__name__)
 
@@ -180,7 +189,7 @@ def build_slack_payload(b: Briefing, archive_url: str | None) -> dict:
         lines += [f"• {_slack_escape(f)}" for f in p.facts]
         blocks.append(section("\n".join(lines)))
     if not b.picks:
-        blocks.append(section("오늘은 기준 점수를 넘은 기사가 없습니다."))
+        blocks.append(section(NO_PICKS))
     if b.outlook:
         blocks += [{"type": "divider"}, section(f"*{OUTLOOK_TITLE}*")]
         blocks += [section(part) for part in _outlook_parts(b, _slack_escape, lambda t: f"*{t}*")]
@@ -213,7 +222,7 @@ def build_discord_messages(b: Briefing, archive_url: str | None) -> list[dict]:
         content_lines.append(warning)
     content_lines += _market_lines(b)
     if not b.picks:
-        content_lines.append("오늘은 기준 점수를 넘은 기사가 없습니다.")
+        content_lines.append(NO_PICKS)
 
     embeds = []
     for rank, p in enumerate(b.picks, 1):
@@ -285,7 +294,7 @@ def build_telegram_messages(b: Briefing, archive_url: str | None) -> list[str]:
         lines += [f"• {esc(f)}" for f in p.facts]
         blocks.append("\n".join(lines)[:TELEGRAM_MSG_LIMIT])
     if not b.picks:
-        blocks.append("오늘은 기준 점수를 넘은 기사가 없습니다.")
+        blocks.append(NO_PICKS)
     if b.outlook:
         blocks.append(f"<b>{esc(OUTLOOK_TITLE)}</b>")
         blocks += [part[:TELEGRAM_MSG_LIMIT] for part in _outlook_parts(b, esc, lambda t: f"<b>{t}</b>")]
@@ -384,7 +393,7 @@ def build_kakao_messages(b: Briefing) -> list[str]:
             optional = [f"{r}. {p.title}" for r, p in enumerate(b.picks, 1)]
             optional[0] = "\n" + optional[0]  # 제목 목록 앞에 빈 줄
         else:
-            lines += ["", "오늘은 기준 점수를 넘은 기사가 없습니다."]
+            lines += ["", NO_PICKS]
     return [_pack(lines, optional)]
 
 

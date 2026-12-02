@@ -282,11 +282,16 @@ def fetch_hackernews(src: dict, since: datetime) -> list[Article]:
 # 이전 브리핑과의 중복 제거 기록
 # ─────────────────────────────────────────────────────────────────────────────
 class SeenStore:
-    """URL 해시 → 처음 본 날짜. '오늘 이전'에 본 기사만 제외하므로 같은 날 재실행해도 결과가 같다."""
+    """URL 해시 → 처음 본 회차 ('YYYY-MM-DD HH:MM', 예전 기록은 날짜만).
 
-    def __init__(self, path: Path, today: date, retention_days: int = 14):
+    '이번 회차 이전'에 본 기사만 제외하므로, 오후 회차엔 오전 회차에 나온 기사가 빠지고
+    같은 회차를 다시 돌리면 결과가 같다.
+    """
+
+    def __init__(self, path: Path, today: date, retention_days: int = 14, edition: str = ""):
         self.path = path
         self.today = today.isoformat()
+        self.stamp = f"{self.today} {edition}" if edition else self.today
         self.retention_days = retention_days
         self.data: dict[str, str] = {}
         if path.exists():
@@ -295,13 +300,13 @@ class SeenStore:
             except (json.JSONDecodeError, OSError) as exc:
                 log.warning("seen 기록을 읽지 못해 새로 시작합니다: %s", exc)
 
-    def seen_before_today(self, key: str) -> bool:
+    def seen_before(self, key: str) -> bool:
         first_seen = self.data.get(key)
-        return first_seen is not None and first_seen < self.today
+        return first_seen is not None and first_seen < self.stamp
 
     def mark(self, keys: list[str]) -> None:
         for key in keys:
-            self.data.setdefault(key, self.today)
+            self.data.setdefault(key, self.stamp)
 
     def save(self) -> None:
         cutoff = (date.fromisoformat(self.today) - timedelta(days=self.retention_days)).isoformat()
@@ -394,7 +399,7 @@ def collect(config: dict, now: datetime, seen: SeenStore | None = None) -> Colle
 
     seen_count = 0
     if seen is not None:
-        fresh = [a for a in articles if not seen.seen_before_today(a.key)]
+        fresh = [a for a in articles if not seen.seen_before(a.key)]
         seen_count = len(articles) - len(fresh)
         articles = fresh
 

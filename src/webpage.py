@@ -1,6 +1,6 @@
 """브리핑을 휴대폰에서 읽기 좋은 HTML 페이지로 만든다.
 
-docs/YYYY/MM/YYYY-MM-DD.html 과 모아보기(docs/index.html)를 쓰고, GitHub Pages 가 docs/ 를 그대로 공개한다.
+docs/YYYY/MM/YYYY-MM-DD-HHMM.html(HHMM 은 회차, 예전 페이지는 YYYY-MM-DD.html)과 모아보기(docs/index.html)를 쓰고, GitHub Pages 가 docs/ 를 그대로 공개한다.
 외부 스크립트·폰트 없이 한 파일로 끝나서 카카오톡 인앱 브라우저에서도 바로 열린다.
 """
 
@@ -22,9 +22,12 @@ from archiver import (
     FOLD_AT_OR_BELOW,
     OUTLOOK_NOTE,
     OUTLOOK_TITLE,
+    NO_PICKS,
     WEEKDAYS,
     candidate_groups,
     coin_name,
+    edition_label,
+    edition_stem,
     published_label,
     source_label,
 )
@@ -32,17 +35,19 @@ from collector import CollectResult
 
 log = logging.getLogger(__name__)
 
-NEXT_SLOT = "<!--next-->"  # 다음 날 페이지가 생기면 이 자리에 '다음 브리핑' 링크를 끼운다
+NEXT_SLOT = "<!--next-->"  # 다음 회차 페이지가 생기면 이 자리에 '다음 브리핑' 링크를 끼운다
 _DESC_RE = re.compile(r'<meta name="description" content="([^"]*)">')
 _GITHUB_RE = re.compile(r"^https://github\.com/([\w.-]+)/([\w.-]+)$")
-_PAGE_GLOB = "[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].html"
+_PAGE_GLOB = "[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9]*.html"
+_STEM_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:-(\d{2})(\d{2}))?$")
+PageKey = tuple[date, str]  # (날짜, 회차 'HH:MM' — 예전 페이지는 '')
 
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 경로 · 주소
 # ─────────────────────────────────────────────────────────────────────────────
-def page_path(docs_dir: Path, day: date) -> Path:
-    return docs_dir / f"{day:%Y}" / f"{day:%m}" / f"{day.isoformat()}.html"
+def page_path(docs_dir: Path, day: date, edition: str = "") -> Path:
+    return docs_dir / f"{day:%Y}" / f"{day:%m}" / f"{edition_stem(day, edition)}.html"
 
 
 def pages_base_url(repo_url: str | None) -> str | None:
@@ -82,13 +87,17 @@ def wait_until_live(url: str, timeout: float = 300, interval: float = 10, expect
         time.sleep(interval)
 
 
-def _pages(docs_dir: Path) -> list[tuple[date, Path]]:
+def _pages(docs_dir: Path) -> list[tuple[PageKey, Path]]:
     found = []
     for path in docs_dir.glob(_PAGE_GLOB):
+        if not (match := _STEM_RE.match(path.stem)):
+            continue
         try:
-            found.append((date.fromisoformat(path.stem), path))
+            day = date.fromisoformat(match.group(1))
         except ValueError:
             continue
+        edition = f"{match.group(2)}:{match.group(3)}" if match.group(2) else ""
+        found.append(((day, edition), path))
     return sorted(found)
 
 
@@ -109,8 +118,9 @@ def _a(text: str, url: str, cls: str = "") -> str:
     return f'<a{attr} href="{_href(url)}" rel="noopener">{_e(" ".join(text.split()))}</a>'
 
 
-def day_label(day: date) -> str:
-    return f"{day.month}월 {day.day}일 {WEEKDAYS[day.weekday()]}요일"
+def day_label(day: date, edition: str = "") -> str:
+    label = f"{day.month}월 {day.day}일 {WEEKDAYS[day.weekday()]}요일"
+    return f"{label} · {edition_label(edition)}" if edition else label
 
 
 def _pick(rank: int, pick: Pick) -> str:
@@ -407,7 +417,7 @@ def render_page(
     source_href: str | None = None,
 ) -> str:
     d, info = b.day, b.info
-    body = ["<header>", f'<p class="eyebrow">{_e(info.emoji)} {_e(info.title)}</p>', f"<h1>{_e(day_label(d))}</h1>"]
+    body = ["<header>", f'<p class="eyebrow">{_e(info.emoji)} {_e(info.title)}</p>', f"<h1>{_e(day_label(d, b.edition))}</h1>"]
     if b.headline:
         body.append(f'<p class="headline">{_e(b.headline)}</p>')
     chips = []
@@ -432,7 +442,7 @@ def render_page(
     if b.picks:
         body += [_pick(rank, p) for rank, p in enumerate(b.picks, 1)]
     else:
-        body.append('<p class="empty">오늘은 기준 점수를 넘은 기사가 없습니다.</p>')
+        body.append(f'<p class="empty">{_e(NO_PICKS)}</p>')
     body.append("</section>")
     if b.outlook:
         body.append(_outlook(b, b.outlook))
@@ -453,18 +463,20 @@ def render_page(
     body.append(f'<footer><nav class="pagenav">{"".join(nav)}</nav><p class="gen">{gen}</p></footer>')
 
     title = f"{info.title} · {d.month}월 {d.day}일 ({WEEKDAYS[d.weekday()]})"
-    return _document(title, b.headline or day_label(d), "\n".join(body), marker=page_marker(b))
+    if b.edition:
+        title += f" {edition_label(b.edition)}"
+    return _document(title, b.headline or day_label(d, b.edition), "\n".join(body), marker=page_marker(b))
 
 
 def render_index(docs_dir: Path, info: BriefInfo | None = None) -> str:
     info = info or BriefInfo()
     months: dict[str, list[str]] = {}
-    for day, path in reversed(_pages(docs_dir)):
+    for (day, edition), path in reversed(_pages(docs_dir)):
         match = _DESC_RE.search(path.read_text(encoding="utf-8")[:4000])
         desc = html.unescape(match.group(1)) if match else ""
         href = path.relative_to(docs_dir).as_posix()
         months.setdefault(f"{day.year}년 {day.month}월", []).append(
-            f'<li><a href="{_e(href)}"><span class="date">{_e(day_label(day))}</span>'
+            f'<li><a href="{_e(href)}"><span class="date">{_e(day_label(day, edition))}</span>'
             f'<span class="desc">{_e(desc)}</span></a></li>'
         )
     body = [f'<header><p class="eyebrow">{_e(info.emoji)} {_e(info.title)}</p><h1>모아보기</h1></header>', '<div class="months">']
@@ -473,16 +485,17 @@ def render_index(docs_dir: Path, info: BriefInfo | None = None) -> str:
     if not months:
         body.append('<p class="empty">아직 브리핑이 없습니다.</p>')
     body.append("</div>")
-    return _document(f"{info.title} 모아보기", f"날짜별 {info.title}", "\n".join(body))
+    return _document(f"{info.title} 모아보기", f"회차별 {info.title}", "\n".join(body))
 
 
 def write_page(b: Briefing, result: CollectResult, docs_dir: Path, source_href: str | None = None) -> Path:
-    """오늘 페이지를 쓰고, 전날 페이지에 '다음' 링크를 붙이고, 모아보기를 갱신한다."""
-    path = page_path(docs_dir, b.day)
+    """이번 회차 페이지를 쓰고, 바로 앞 페이지에 '다음' 링크를 붙이고, 모아보기를 갱신한다."""
+    key = (b.day, b.edition)
+    path = page_path(docs_dir, b.day, b.edition)
     path.parent.mkdir(parents=True, exist_ok=True)
-    others = [(d, p) for d, p in _pages(docs_dir) if d != b.day]
-    prev = max(((d, p) for d, p in others if d < b.day), default=None)
-    nxt = min(((d, p) for d, p in others if d > b.day), default=None)
+    others = [(k, p) for k, p in _pages(docs_dir) if k != key]
+    prev = max(((k, p) for k, p in others if k < key), default=None)
+    nxt = min(((k, p) for k, p in others if k > key), default=None)
     rel = lambda p: "../../" + p.relative_to(docs_dir).as_posix()  # noqa: E731
     path.write_text(
         render_page(

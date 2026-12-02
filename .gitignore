@@ -12,6 +12,7 @@ __pycache__/
 venv/
 .run.lock/
 .run.done
+.run-done.json
 
 # os / editor
 .DS_Store

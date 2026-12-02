@@ -1,8 +1,12 @@
-"""브리핑 결과를 Obsidian 호환 마크다운으로 vault/raw/[<브리핑 이름>/]YYYY/MM/YYYY-MM-DD.md 에 저장한다."""
+"""브리핑 결과를 Obsidian 호환 마크다운으로 vault/raw/[<브리핑 이름>/]YYYY/MM/YYYY-MM-DD-HHMM.md 에 저장한다.
+
+파일 이름 끝의 HHMM 은 회차(하루 여러 번 도는 브리핑). 회차가 없던 예전 기록은 YYYY-MM-DD.md.
+"""
 
 from __future__ import annotations
 
 import re
+from datetime import date
 from pathlib import Path
 
 import yaml
@@ -15,18 +19,35 @@ WEEKDAYS = "월화수목금토일"
 FOLD_AT_OR_BELOW = 2  # 이 점수 이하 후보는 접어서 보여준다
 OUTLOOK_TITLE = "🔮 단기·장기 시선"
 OUTLOOK_NOTE = "주어진 시세와 소식을 근거로 한 판단이며, 가격 예측이나 투자 권유가 아닙니다."
+NO_PICKS = "이번에는 기준 점수를 넘은 새 기사가 없습니다."
 _TAG_UNSAFE_RE = re.compile(r"[^\w/-]+", re.UNICODE)
+
+
+def edition_stem(day: date, edition: str = "") -> str:
+    """파일 이름: 2026-12-02-1300 (회차 없으면 2026-12-02)."""
+    return f"{day.isoformat()}-{edition.replace(':', '')}" if edition else day.isoformat()
+
+
+def edition_label(edition: str) -> str:
+    """'13:00' → '오후 1시', '07:30' → '오전 7시 30분'."""
+    if not edition:
+        return ""
+    hour, minute = map(int, edition.split(":"))
+    half = "오전" if hour < 12 else "낮" if hour == 12 else "오후"
+    text = f"{half} {hour if hour <= 12 else hour - 12}시"
+    return f"{text} {minute}분" if minute else text
 
 
 def daily_path(vault_dir: Path, briefing: Briefing) -> Path:
     d = briefing.day
     base = vault_dir / "raw" / briefing.info.name if briefing.info.name else vault_dir / "raw"
-    return base / f"{d:%Y}" / f"{d:%m}" / f"{d.isoformat()}.md"
+    return base / f"{d:%Y}" / f"{d:%m}" / f"{edition_stem(d, briefing.edition)}.md"
 
 
 def title_line(briefing: Briefing) -> str:
     d = briefing.day
-    return f"{d.isoformat()} ({WEEKDAYS[d.weekday()]}) {briefing.info.title}"
+    line = f"{d.isoformat()} ({WEEKDAYS[d.weekday()]}) {briefing.info.title}"
+    return f"{line} · {edition_label(briefing.edition)}" if briefing.edition else line
 
 
 def analysis_heading(briefing: Briefing) -> str:
@@ -214,6 +235,7 @@ def render_markdown(briefing: Briefing, result: CollectResult) -> str:
     categories = sorted({p.category for p in briefing.picks if p.category})
     front = {
         "date": briefing.day.isoformat(),
+        **({"edition": briefing.edition} if briefing.edition else {}),
         "type": f"{briefing.info.name}-briefing" if briefing.info.name else "daily-briefing",
         "engine": briefing.engine,
         "collected": len(result.articles),
@@ -241,7 +263,7 @@ def render_markdown(briefing: Briefing, result: CollectResult) -> str:
         for rank, pick in enumerate(briefing.picks, 1):
             lines += _render_pick(rank, pick)
     else:
-        lines += ["오늘은 기준 점수를 넘은 기사가 없습니다.", ""]
+        lines += [NO_PICKS, ""]
     if briefing.outlook:
         lines += ["---", ""] + _render_outlook(briefing, briefing.outlook)
     if briefing.analysis:

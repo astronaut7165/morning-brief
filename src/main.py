@@ -7,6 +7,7 @@
   python src/main.py --no-notify     # 아카이브만 남기고 메신저는 보내지 않음
   python src/main.py --publish       # 발송 전에 결과를 커밋·push (메신저 링크가 바로 열리도록, run_local.sh 가 사용)
   python src/main.py --config config/crypto.yaml   # 다른 브리핑(예: 코인). 저장 폴더는 config 의 brief.name
+  python src/main.py --slot 13:00    # 회차 지정 (생략하면 지금 시각의 회차 — config 의 brief.schedule 기준)
 """
 
 from __future__ import annotations
@@ -28,6 +29,7 @@ from archiver import render_markdown, write_daily
 from collector import SeenStore, collect
 from market import fetch_market
 from notifier import notify
+from schedule import current_slot, mark_done, parse_schedule, parse_slot
 from webpage import page_marker, page_url, wait_until_live, write_page
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -76,7 +78,7 @@ def archive_url(path: Path) -> str | None:
     return f"{base}/blob/{quote(branch)}/{quote(path.relative_to(ROOT).as_posix())}"
 
 
-def publish(day, name: str = "") -> bool:
+def publish(day, name: str = "", edition: str = "") -> bool:
     """자동화가 만든 파일을 커밋하고 push 한다. 메신저 링크가 열리도록 발송 전에 부른다."""
     def git(*args: str) -> subprocess.CompletedProcess:
         return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, timeout=120)
@@ -86,7 +88,7 @@ def publish(day, name: str = "") -> bool:
         git("add", "--", *paths)
         if git("diff", "--cached", "--quiet").returncode != 0:
             label = f"briefing({name})" if name else "briefing"
-            commit = git("commit", "-q", "-m", f"{label}: {day.isoformat()}")
+            commit = git("commit", "-q", "-m", f"{label}: {day.isoformat()} {edition}".rstrip())
             if commit.returncode != 0:
                 log.warning("git commit 실패: %s", (commit.stderr or commit.stdout).strip()[:300])
                 return False
@@ -108,6 +110,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-llm", action="store_true", help="LLM 없이 기본 정렬로 브리핑")
     parser.add_argument("--no-notify", action="store_true", help="메신저 발송 생략")
     parser.add_argument("--publish", action="store_true", help="발송 전에 결과를 커밋·push")
+    parser.add_argument("--slot", type=parse_slot, help="회차 HH:MM (생략하면 지금 시각의 회차)")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args(argv)
 
@@ -129,15 +132,20 @@ def main(argv: list[str] | None = None) -> int:
 
     now = datetime.now(timezone.utc)
     today = now.astimezone(KST).date()
+    edition = args.slot or current_slot(parse_schedule(config), now)
+    if not args.dry_run and not args.no_notify:
+        # 예약 실행이 같은 회차를 또 보내지 않도록 시작할 때 기록 (실패해도 그 회차는 다시 돌지 않음)
+        mark_done(info.name, today, edition, ROOT / ".run-done.json")
     seen_file = ROOT / "state" / (f"seen-{info.name}.json" if info.name else "seen.json")
-    seen = SeenStore(seen_file, today, int(settings.get("seen_retention_days", 14)))
-    log.info("===== %s (%s) =====", info.title, args.config.name)
+    seen = SeenStore(seen_file, today, int(settings.get("seen_retention_days", 14)), edition=edition)
+    log.info("===== %s %s (%s) =====", info.title, edition, args.config.name)
 
     # 1) 수집 (코인 브리핑은 시세도)
     result = collect(config, now, seen)
     market = fetch_market(config["coins"], now.astimezone(KST)) if config.get("coins") else None
     # 2) 분석
     briefing = analyze(result.articles, config, now, use_llm=not args.no_llm, market=market)
+    briefing.edition = edition
 
     if args.dry_run:
         sys.stdout.write(render_markdown(briefing, result))
@@ -158,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     seen.save()
 
     # 4) 커밋·push — 메신저 링크가 받자마자 열리도록 발송보다 먼저
-    published = publish(briefing.day, info.name) if args.publish else None
+    published = publish(briefing.day, info.name, edition) if args.publish else None
 
     # 5) 발송
     notify_failed = False
