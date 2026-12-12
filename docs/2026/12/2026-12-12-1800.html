@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<meta name="description" content="오픈AI GPT-6.3 아스트라 공개, 엔비디아 칩 임대 전환, 앤트로픽 러셀1000 편입">
+<meta name="brief-generated" content="2026-12-12T09:00:07+00:00">
+<title>모닝 브리핑 · 12월 12일 (토) 오후 6시</title>
+<style>
+:root{--bg:#f5f5f3;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--up:#d63c3c;--down:#2e6bd9;
+--accent:#2563eb;--accent-soft:#eef3ff;--lens:#6d4ae6;--lens-soft:#f3effe;--warn-bg:#fff4e5;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1012;--card:#1a1b1e;--text:#ececef;--muted:#a1a1aa;--line:#2b2c31;--up:#ff6b6b;--down:#6ea2ff;
+--accent:#7ea6ff;--accent-soft:#1c2640;--lens:#b39dff;--lens-soft:#241d3a;--warn-bg:#3a2a12;--warn:#ffcf8a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+font:17px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:680px;margin:0 auto;padding:24px 16px calc(48px + env(safe-area-inset-bottom))}
+a{color:var(--accent);text-decoration:none}
+h1{font-size:28px;line-height:1.3;margin:2px 0 10px;letter-spacing:-.02em}
+h2{font-size:21px;line-height:1.4;margin:40px 0 4px;letter-spacing:-.01em}
+h3{font-size:18px;line-height:1.45;margin:0}
+p{margin:0}
+.eyebrow{color:var(--muted);font-size:14px;font-weight:600}
+.headline{font-size:16px;color:var(--muted);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--text)}
+.sub{color:var(--muted);font-size:15px;margin-bottom:12px}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:12px 0;scroll-margin-top:12px}
+.card:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.pick-head{display:flex;gap:10px;align-items:flex-start}
+.rank{flex:none;width:26px;height:26px;margin-top:1px;border-radius:50%;background:var(--accent);color:#fff;
+font-size:14px;font-weight:700;line-height:26px;text-align:center}
+.orig{color:var(--muted);font-size:14px;line-height:1.5;margin:6px 0 0 36px}
+.meta{color:var(--muted);font-size:14px;line-height:1.55;margin-top:8px}
+.cat{color:var(--accent);font-weight:600}
+.facts{margin:12px 0 0;padding-left:20px}
+.facts li{margin:6px 0}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.btn{background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:8px 14px;font-size:15px;font-weight:600}
+.stars{color:#f5a524;font-size:14px;letter-spacing:1px}
+details.related{margin-top:12px;border-top:1px solid var(--line)}
+details.related>summary{padding:10px 0 0;font-size:14px;font-weight:600;color:var(--muted)}
+.related ul{list-style:none;padding:0;margin:6px 0 0}
+.related li{padding:8px 0;border-top:1px dashed var(--line);font-size:15px;line-height:1.5}
+.related li small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.overview{background:var(--lens-soft);border-radius:16px;padding:18px 16px;margin:12px 0}
+.label{color:var(--lens);font-size:14px;font-weight:700;margin-bottom:6px}
+.refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.refs a{background:var(--lens-soft);color:var(--lens);border-radius:999px;padding:2px 10px;font-size:13px}
+.takeaway{font-weight:700;margin:12px 0 8px}
+.question{margin-top:14px;padding:12px 14px;border-left:3px solid var(--lens);background:var(--lens-soft);
+border-radius:0 10px 10px 0;font-size:15px}
+details.fold{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:16px 0}
+details>summary{cursor:pointer;list-style:none;font-weight:700}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"▾";float:right;color:var(--muted);transition:transform .15s}
+details:not([open])>summary::after{transform:rotate(-90deg)}
+details.fold>summary{padding:16px}
+.fold-body{padding:0 16px 12px}
+details.group{border-top:1px solid var(--line)}
+details.group>summary{padding:12px 0;font-size:15px;color:var(--muted)}
+.count{font-weight:400}
+.fold ul{list-style:none;padding:0;margin:0}
+.group li{padding:10px 0;border-top:1px dashed var(--line);font-size:15px;line-height:1.5}
+.group li small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.stats li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px dashed var(--line);font-size:14px}
+.fold-body>.meta{margin:0 0 8px}
+.bad{color:#d14343}
+.pagenav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:32px}
+.navbtn{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--text)}
+footer .gen{color:var(--muted);font-size:13px;text-align:center;margin-top:16px}
+.months h2{font-size:17px;color:var(--muted);margin:28px 0 8px}
+.list{list-style:none;padding:0;margin:0}
+.list a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:8px 0;color:var(--text)}
+.list .date{display:block;font-weight:700}
+.list .desc{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.empty{color:var(--muted)}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--muted)}
+.quotes .card{margin:10px 0}
+.q-head{display:flex;align-items:baseline;gap:10px}
+.q-name{font-weight:700;flex:1}
+.q-name span{color:var(--muted);font-weight:500;font-size:14px}
+.q-price{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.q-chg{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;min-width:64px}
+.q-chg small{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:1.2}
+.q-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.q-stats dt{color:var(--muted);font-size:12px}
+.q-stats dd{margin:0;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.fng-top{display:flex;align-items:baseline;gap:10px}
+.fng-top span:first-child{flex:1;font-weight:700}
+.fng-top b{font-size:22px}
+.fng-label{color:var(--muted);font-size:14px}
+.gauge{position:relative;height:8px;border-radius:99px;margin:14px 0 6px;
+background:linear-gradient(90deg,var(--down),#9aa3ad 50%,var(--up))}
+.gauge i{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--text)}
+.gauge-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.coin h3{margin-bottom:4px}
+.horizon{padding:12px 0 0;margin-top:12px;border-top:1px solid var(--line)}
+.h-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;color:var(--muted);font-size:14px;font-weight:600}
+.view{border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;background:var(--bg)}
+.badges{display:flex;align-items:center;gap:6px}
+.conf{color:var(--muted);font-size:12px;font-weight:500}
+.signal{margin-top:12px;padding:10px 12px;background:var(--bg);border-radius:10px;font-size:15px}
+.note{color:var(--muted);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<p class="eyebrow">🌅 모닝 브리핑</p>
+<h1>12월 12일 토요일 · 오후 6시</h1>
+<p class="headline">오픈AI GPT-6.3 아스트라 공개, 엔비디아 칩 임대 전환, 앤트로픽 러셀1000 편입</p>
+<nav class="chips"><a href="#news">📰 오늘의 소식 6</a><a href="#lens">🧭 사업가의 시선 4</a></nav>
+</header>
+<section id="news">
+<h2>📰 오늘의 소식</h2>
+<article class="card pick" id="pick-1">
+<div class="pick-head"><span class="rank">1</span><h3>오픈AI &#x27;GPT-6.3 아스트라&#x27; 공개…과제당 비용 약 4분의 1</h3></div>
+<p class="orig">GPT-6.3 Astra, AA 평가에서 Claude Fable 5.2보다 1점 낮고 과제당 비용은 약 4분의 1</p>
+<p class="meta"><span class="cat">AI</span> · GeekNews · 12월 12일 10:32 발행</p>
+<ul class="facts"><li>오픈AI는 12월 12일 코딩·시각 디자인·전문 업무 성능을 높이고 오디오와 영상을 직접 이해하는 &#x27;GPT-6.3 아스트라&#x27;를 공개했고, 챗GPT·코덱스·API로 제공하며 24시간 동안 작업을 이어갈 수 있다고 밝혔다(전자신문).</li><li>바이라인네트워크에 따르면 이 모델은 이전 모델인 GPT-6.2 아스트라를 내놓은 지 24일 만에 나왔다.</li><li>Artificial Analysis 종합 지수에서 최대 추론 설정 기준 64점으로 2위를 기록해 Claude Fable 5.2보다 1점 낮았다.</li><li>같은 평가에서 과제당 비용은 아스트라가 6.13달러, Fable 5.2가 26.54달러였고, 아스트라의 출력 토큰 사용량은 Fable의 약 6분의 1이었다.</li></ul>
+<div class="actions"><a class="btn" href="https://news.hada.io/topic?id=38840" rel="noopener">원문 보기</a><span class="stars" title="중요도 5/5">★★★★★</span></div>
+<details class="related"><summary>관련 보도 4건</summary><ul><li><a href="https://byline.network/2026/12/12-684/" rel="noopener">오픈AI, ‘GPT-6.3 아스트라’ 공개</a><small>바이라인네트워크</small></li><li><a href="https://www.etnews.com/20261212000014" rel="noopener">오픈AI, 24시간 작업·영상 이해하는 &#x27;GPT-6.3 아스트라&#x27; 공개</a><small>전자신문</small></li><li><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" rel="noopener">GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task</a><small>Hacker News</small></li><li><a href="https://www.bloter.net/news/articleView.html?idxno=681197" rel="noopener">오픈AI, GPT-6.3 아스트라 공개…설계부터 영상 분석까지</a><small>블로터</small></li></ul></details>
+</article>
+<article class="card pick" id="pick-2">
+<div class="pick-head"><span class="rank">2</span><h3>엔비디아, 해외 클라우드에 AI 칩 판매 대신 임대 추진</h3></div>
+<p class="orig">엔비디아, 해외 클라우드업체에 AI 칩 판매 대신 임대…사업모델 전환</p>
+<p class="meta"><span class="cat">빅테크</span> · 블로터 · 12월 12일 17:00 발행</p>
+<ul class="facts"><li>로이터에 따르면 젠슨 황 엔비디아 CEO는 12월 10일(현지시간), 해외 지역 클라우드 사업자에 공급하는 컴퓨터 시스템의 소유권을 엔비디아가 계속 갖겠다고 밝혔다.</li><li>엔비디아는 AI 칩이 중국으로 몰래 빠져나가는 것을 막기 위한 조치라고 설명했다.</li><li>블로터는 이 변화로 칩을 팔아 한 번에 받던 매출이 반복되는 임대 수익으로 바뀌고, 엔비디아가 시간이 지나며 가치가 줄어드는 하드웨어를 직접 보유하게 된다고 분석했다.</li></ul>
+<div class="actions"><a class="btn" href="https://www.bloter.net/news/articleView.html?idxno=681196" rel="noopener">원문 보기</a><span class="stars" title="중요도 5/5">★★★★★</span></div>
+</article>
+<article class="card pick" id="pick-3">
+<div class="pick-head"><span class="rank">3</span><h3>앤트로픽, 상장 22일 만에 러셀1000 지수 편입</h3></div>
+<p class="orig">앤트로픽, 러셀지수 편입…美 5개 주 재무당국 반대 이겨내</p>
+<p class="meta"><span class="cat">스타트업·투자</span> · 전자신문 · 12월 12일 12:06 발행</p>
+<ul class="facts"><li>FTSE 러셀은 12월 11일(현지시간) 장 마감 뒤 앤트로픽을 러셀1000·러셀 톱200·러셀 스몰캡 컴플리트니스 지수에 넣었고, 14일 개장부터 적용된다.</li><li>편입 시점은 앤트로픽의 나스닥 상장 22일 만이며, 5월에 도입한 신규 상장사 신속 편입 규정이 적용됐다.</li><li>미국 5개 주의 재무 책임자들이 투자자 보호를 이유로 편입을 미뤄 달라고 요청했지만 편입이 그대로 진행됐다.</li></ul>
+<div class="actions"><a class="btn" href="https://www.etnews.com/20261212000030" rel="noopener">원문 보기</a><span class="stars" title="중요도 4/5">★★★★☆</span></div>
+</article>
+<article class="card pick" id="pick-4">
+<div class="pick-head"><span class="rank">4</span><h3>트럼프, 연방정부 사이버보안 전면 점검 각서 서명</h3></div>
+<p class="orig">트럼프, 사이버보안 강화 서명...&quot;연방정부 민간 담당 전반 점검&quot; 지시</p>
+<p class="meta"><span class="cat">정책·규제</span> · ZDNet Korea · 12월 12일 15:55 발행</p>
+<ul class="facts"><li>트럼프 대통령은 12월 11일(미국시각) 연방정부 민간 부처 전반의 사이버보안 점검을 지시하는 대통령 각서에 서명했다.</li><li>각서에는 일부 연방 보조금을 받는 주 정부가 기본 보안 수칙을 지키도록 하라는 지시가 담겼다.</li><li>이번 주 사이버 공격으로 12개가 넘는 주에서 공무원 급여 지급 시스템과 실업급여 시스템이 영향을 받았고, 웨스 무어 메릴랜드 주지사는 12월 11일 비상사태를 선포했다.</li><li>각서는 AI 역량이 빠르게 고도화되면서 사이버 공격과 시스템 장애가 더 심각해지고 있다고 언급했다.</li></ul>
+<div class="actions"><a class="btn" href="https://zdnet.co.kr/view/?no=20261212155554" rel="noopener">원문 보기</a><span class="stars" title="중요도 4/5">★★★★☆</span></div>
+</article>
+<article class="card pick" id="pick-5">
+<div class="pick-head"><span class="rank">5</span><h3>가트너 &quot;기업용 로봇 시장 2027년 540억달러&quot;</h3></div>
+<p class="orig">일손 부족이 키운 기업용 로봇 시장…내년 71조원 규모로 큰다</p>
+<p class="meta"><span class="cat">산업</span> · ZDNet Korea · 12월 12일 11:10 발행</p>
+<ul class="facts"><li>가트너는 12월 12일, 2027년 기업용 로봇 매출이 540억 달러(약 71조1000억원)에 이를 것으로 전망했다.</li><li>이 수치는 2026년 예상치 420억 달러보다 28.6% 많으며, 소프트웨어·하드웨어·서비스 매출을 모두 포함한다.</li><li>가트너 이선 차이 수석 애널리스트는 산업 현장의 인력 부족과 AI 기반 시각 인식 기술의 발전을 성장 요인으로 꼽았다.</li></ul>
+<div class="actions"><a class="btn" href="https://zdnet.co.kr/view/?no=20261211150254" rel="noopener">원문 보기</a><span class="stars" title="중요도 4/5">★★★★☆</span></div>
+</article>
+<article class="card pick" id="pick-6">
+<div class="pick-head"><span class="rank">6</span><h3>우리카드, 배민과 손잡고 PLCC 2027년 초 출시</h3></div>
+<p class="orig">우리카드, 배민 품고 PLCC 라인업 강화…일상 결제 수요 &#x27;공략&#x27;</p>
+<p class="meta"><span class="cat">산업</span> · 블로터 · 12월 12일 13:00 발행</p>
+<ul class="facts"><li>우리카드는 배달의민족 운영사 우아한형제들과 협력해 2027년 초 PLCC 상품을 내놓을 예정이라고 12월 12일 밝혔다.</li><li>PLCC는 카드사가 제휴 기업의 브랜드를 카드 앞면에 표시하고 그 기업에 특화된 혜택을 주는 상품이다.</li><li>블로터는 특정 카드사가 독점하던 PLCC 시장이 여러 카드사와 제휴하는 구조로 바뀌는 흐름이라고 보도했다.</li></ul>
+<div class="actions"><a class="btn" href="https://www.bloter.net/news/articleView.html?idxno=681173" rel="noopener">원문 보기</a><span class="stars" title="중요도 3/5">★★★☆☆</span></div>
+</article>
+</section>
+<section id="lens">
+<h2>🧭 사업가의 시선</h2>
+<p class="sub">오늘 소식을 어떤 눈으로 볼까</p>
+<div class="overview"><p class="label">큰 그림</p><p>오늘 소식들의 공통점은 &#x27;무엇을 만드느냐&#x27;보다 &#x27;어떻게 팔고 누가 통제하느냐&#x27;가 바뀌고 있다는 점입니다. AI 모델 경쟁은 성능 차이가 1점 수준으로 좁혀지자 가격 싸움으로 넘어가고 있습니다. 엔비디아는 칩을 파는 대신 소유권을 쥐고 빌려주는 쪽으로 움직이고 있고, 정부의 보안 규제와 인력 부족은 각각 새로운 수요를 만들고 있습니다.</p></div>
+<article class="card lens">
+<h3>👀 과제당 단가로 보기</h3>
+<p class="refs"><a href="#pick-1">1번 기사</a></p>
+<p class="takeaway">성능이 1점 차이로 좁혀지면 승부는 &#x27;한 건 처리에 얼마 드나&#x27;로 옮겨간다</p>
+<p>GPT-6.3 아스트라는 AA 지수에서 Claude Fable 5.2에 1점 뒤졌지만, 과제 하나를 처리하는 비용은 6.13달러 대 26.54달러로 약 4분의 1이었습니다. 이 모델은 이전 모델이 나온 지 24일 만에 공개됐습니다. 모델 위에서 서비스를 만드는 사람에게는 원가가 몇 주 단위로 바뀔 수 있다는 뜻으로 읽힙니다(추론). 그렇다면 특정 모델 하나에 묶이지 않는 설계가 곧 이익률과 연결됩니다.</p>
+<p class="question">❓ 이 제품의 성능 차이를 고객이 돈으로 체감하는가, 아니면 결국 단가로 비교하게 되는가?</p>
+</article>
+<article class="card lens">
+<h3>👀 소유권이 곧 통제력</h3>
+<p class="refs"><a href="#pick-2">2번 기사</a></p>
+<p class="takeaway">엔비디아는 칩을 팔지 않고 빌려주며 공급망의 열쇠를 쥐려 한다</p>
+<p>엔비디아가 해외 클라우드에 공급하는 시스템의 소유권을 계속 갖겠다고 밝힌 표면상 이유는 중국 밀반출 차단입니다. 하지만 그 결과 한 번 팔고 끝나던 매출이 반복되는 임대 수익으로 바뀌고, 누가 어디서 칩을 쓰는지 엔비디아가 계속 관리하게 됩니다. 규제가 기업에 &#x27;파는 방식&#x27;까지 바꾸게 만든 사례이며, 대신 엔비디아는 가치가 줄어드는 자산을 떠안는 부담을 집니다.</p>
+<p class="question">❓ 이 회사는 물건을 넘기고 끝나는가, 아니면 소유권과 관계를 쥐고 계속 돈을 받는 구조인가?</p>
+</article>
+<article class="card lens">
+<h3>👀 자동으로 들어오는 돈</h3>
+<p class="refs"><a href="#pick-3">3번 기사</a></p>
+<p class="takeaway">지수에 편입되면 기계적으로 사야 하는 자금이 생겨 AI 기업으로 돈이 흐른다</p>
+<p>앤트로픽은 상장 22일 만에 러셀1000에 들어갔고, 12월 14일부터 이 지수를 따라가는 펀드가 주식을 담게 됩니다. 5개 주 재무 책임자가 투자자 보호를 이유로 반대했지만 5월에 바뀐 신속 편입 규정이 적용됐습니다. 지수 규칙이 바뀌면서 일반 투자자의 연금·펀드 돈이 신생 AI 기업으로 더 빨리 흘러가는 길이 생겼다고 볼 수 있습니다(추론).</p>
+<p class="question">❓ 이 돈은 누군가의 판단으로 들어오는가, 아니면 규칙 때문에 자동으로 들어오는가?</p>
+</article>
+<article class="card lens">
+<h3>👀 수요가 생기는 이유</h3>
+<p class="refs"><a href="#pick-4">4번 기사</a><a href="#pick-5">5번 기사</a><a href="#pick-6">6번 기사</a></p>
+<p class="takeaway">인력 부족, 보안 의무, 매일 쓰는 결제에서 돈을 낼 이유가 생긴다</p>
+<p>가트너는 2027년 기업용 로봇 매출이 28.6% 늘어난다고 전망하며 그 이유로 인력 부족을 꼽았습니다. 트럼프 각서는 보조금을 받는 주 정부에 보안 수칙을 지키라고 요구해, 보안을 &#x27;선택&#x27;에서 &#x27;의무&#x27;로 바꿨습니다. 우리카드가 배민과 손잡은 것도 사람들이 매일 쓰는 결제 수요를 잡으려는 움직임입니다. 세 사례 모두 고객이 &#x27;하고 싶어서&#x27;가 아니라 &#x27;해야 해서&#x27; 돈을 쓰는 경우이고, 이런 수요가 가장 단단합니다.</p>
+<p class="question">❓ 고객이 이 돈을 쓰지 않으면 무엇을 잃게 되는가: 인력, 규제 준수, 아니면 매일의 습관인가?</p>
+</article>
+</section>
+<details class="fold"><summary>📋 전체 후보 98건</summary><div class="fold-body"><details class="group" open><summary>★★★★★ 5점 <span class="count">6</span></summary><ul><li>🔝 <a href="https://www.bloter.net/news/articleView.html?idxno=681196" rel="noopener">엔비디아, 해외 클라우드업체에 AI 칩 판매 대신 임대…사업모델 전환</a><small>블로터 · 12월 12일 17:00</small></li><li>🔝 <a href="https://news.hada.io/topic?id=38840" rel="noopener">GPT-6.3 Astra, AA 평가에서 Claude Fable 5.2보다 1점 낮고 과제당 비용은 약 4분의 1</a><small>GeekNews · 12월 12일 10:32</small></li><li><a href="https://www.bloter.net/news/articleView.html?idxno=681197" rel="noopener">오픈AI, GPT-6.3 아스트라 공개…설계부터 영상 분석까지</a><small>블로터 · 12월 12일 09:59</small></li><li><a href="https://www.etnews.com/20261212000014" rel="noopener">오픈AI, 24시간 작업·영상 이해하는 &#x27;GPT-6.3 아스트라&#x27; 공개</a><small>전자신문 · 12월 12일 09:55</small></li><li><a href="https://byline.network/2026/12/12-684/" rel="noopener">오픈AI, ‘GPT-6.3 아스트라’ 공개</a><small>바이라인네트워크 · 12월 12일 09:13</small></li><li><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" rel="noopener">GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task</a><small>Hacker News · 12월 12일 06:12</small></li></ul></details><details class="group" open><summary>★★★★ 4점 <span class="count">6</span></summary><ul><li>🔝 <a href="https://zdnet.co.kr/view/?no=20261212155554" rel="noopener">트럼프, 사이버보안 강화 서명...&quot;연방정부 민간 담당 전반 점검&quot; 지시</a><small>ZDNet Korea · 12월 12일 15:55</small></li><li><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPSjRjYURHUEUwMmRXME9HeEd0RFBidk9vc3lfVHdVMVhkN3U1dVBTSm1aXy1md25YX0FuR2pGaGNqczdhNml2YzY3SmlBajZyd1Y5SDkyVlBYVk9WUGxqbDk4aEk3VEM3Tnp1emZXS0xwVzV1XzZ5bjl5a1YwN05ta1llWjRHblU5MUdUVDB5SVZ1UQ?oc=5" rel="noopener">Iconiq raises $5.66 billion for its eighth flagship fund, filings show</a><small>Google News · AI startup funding / MLQ.ai · 12월 12일 13:31</small></li><li>🔝 <a href="https://www.etnews.com/20261212000030" rel="noopener">앤트로픽, 러셀지수 편입…美 5개 주 재무당국 반대 이겨내</a><small>전자신문 · 12월 12일 12:06</small></li><li><a href="https://www.bloter.net/news/articleView.html?idxno=681058" rel="noopener">SW 악성코드 대신 접근권한 탈취…사이버 공격 방식 바뀐다</a><small>블로터 · 12월 12일 12:00</small></li><li>🔝 <a href="https://zdnet.co.kr/view/?no=20261211150254" rel="noopener">일손 부족이 키운 기업용 로봇 시장…내년 71조원 규모로 큰다</a><small>ZDNet Korea · 12월 12일 11:10</small></li><li><a href="https://zdnet.co.kr/view/?no=20261211145354" rel="noopener">[AI 리더스] 데이터브릭스 &quot;토큰 맥싱보다 업무당 비용 따져야&quot;</a><small>ZDNet Korea · 12월 12일 11:04</small></li></ul></details><details class="group" open><summary>★★★ 3점 <span class="count">38</span></summary><ul><li><a href="https://www.bloter.net/news/articleView.html?idxno=681101" rel="noopener">삼성·LG, 고급 가전도 할인 경쟁…프리미엄 전략 시험대</a><small>블로터 · 12월 12일 17:10</small></li><li><a href="https://news.google.com/rss/articles/CBMi5gFBVV95cUxQUjdPQ0VJY2xENW85YWFrR2tOdmNEZUMwZ0dJOEg0b1FfYjlzUFJ5aTllSkU4ZzhISFB3OEZYMVpFSjFlVGFiMTRKaXFFUFFQeG9KM0hOVURQd1FyblFOLTcydUh6ZWNqSkl1bTA2VExETjdLcHhESTBEZlhyREZXaVRvUHVYM3ZWeHVmTjJ0UUFHOXlJUU9sLTFoTVdxeFVwNXhCVTR0OEFxUXVWNWtzSm9GWUp1Q19IZmk3Ty1MdDgxck1GQVJsRkwyVVpLcVpOaUlxUXBFY1QwbmNieWhjYXJ5TDFyQdIB6wFBVV95cUxOQVlHQ1FHZk0wLVpMYjkyR1k3bFhERVhHSl8ybVBOMzItR3hRakZxQWhzd0c5aEFnTG8zTTFoeDNLdWZNa0hqM1I5OEpaN1hiN3lsblNwNVJ1UjA5MFUtOG95RVB1Zmk5djdqWGJqVXpLUUNuUFk2Zzhielh5ODRkdWZPVExWZEh4VGpVemNsT253RjFsM1RZVkVETUcxTlpPVEdaRHZYdk9kbU1CbjlqZ19DTkd0aGJPQkZOeDdrUkxESGFFMHFtZi1HR0h5ZWREYUUxN3dzVG9WTTdMZFQ0ZGdZemhncFRGeHNR?oc=5" rel="noopener">Curium raises $9 mn seed funding led by General Catalyst, Nexus Venture Partners</a><small>Google News · AI startup funding / ET Entrepreneur · 12월 12일 16:35</small></li><li><a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE11M0JjRXo0YWlZMlRvSjRoUjNNQndOR1ZiZzlRN0dkVDdRaHNVY19PUDBfb2Zza1BDMWY0U21waXhzd2sxWUR6SmhuMm5pWE5OWk400gFYQVVfeXFMTzVCSEpQQTdyMjB1TDVXeThNN0FYYjJodFFGLWFvYmdHRjNocW9rUTBIMWt6QV9JY1k5UWZ4cHNRb3pFX29oMXhDMlJPUVFUNExpNUpISmQ5VA?oc=5" rel="noopener">유럽 에너지저장 스타트업, 누적 21억4000만유로 유치</a><small>Google News · 스타트업 투자 / 토큰포스트 · 12월 12일 15:50</small></li><li><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPWXc2VXJGNDlZd2lGV3BQUDZwVFFEckd0eFh2UlAzWW14dHkweWNsdEMtVFhWWkdYb2FjQklWRkdCTEhUZUdCYjBQWXpCZ0JIb1JpTWVqWEhQM0RyOHhBX0w0RTNSbzlGZU9vb01qZHNPQ0tmVlRyZE4wMWMyMVl5cHlBYlhmc2hWa0syb2o1V3ZxaWIwZUhBVQ?oc=5" rel="noopener">Raphe mPhibr Is India&#x27;s First Defence Unicorn</a><small>Google News · AI startup funding / Bharat Fast · 12월 12일 15:41</small></li><li><a href="https://news.hada.io/topic?id=38845" rel="noopener">Crush v1.0 - 대화형 터미널 제어를 추가한 터미널 기반 코딩 에이전트</a><small>GeekNews · 12월 12일 15:38</small></li><li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQLV9mTFdnbmM0UXE5Mk9MYzRMYUNPR0lhTF9GZEE4YWRpSXN4dG5FNEVvMF8xV2FWeGZVRi1hU3VacFc4ZXV0elEzWlJTQ21yMXYtRzFNYWFvc1pnZVNYYkQyQk4tRFN1cURfV1pWM0pjVGR5SG1DR1lvRFYtQXI4bU5EZ19lVnYtWFZuRDNXdjY1bnB0VmdUclNUWWViRWxpRWtVTUJB?oc=5" rel="noopener">European Energy Startups Raise Capital to Power AI Infrastructure Boom</a><small>Google News · AI startup funding / The Tech Buzz · 12월 12일 15:33</small></li><li><a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxOVXNGRkJubkFwbUNISkdoQ0c4aEhQTzNDSWIzX2cybndxdWFHMzl3enNCQndsVHo0bUZZUE5QSElDRTdnR3dZdHpmZFU2V3pKbnNvd3J1VUNxVUZwcWV1Nm5RRDhfSVNKMlJzdHRUdmE4czc3X2I5eFBLQ2g0SG1mUkRzdDdmSzNKaFJpUThLemlZQWM3Sy1JZTFXZ1FUY0hnN0JhSW9QWHV6TzRMWWJScXliY3ZnX3M0NXFJWkNkN3lWQlp0dDlZOFJsTlpvSmowVHR4b3VjZEZoSnI4UVpkY2htSzHSAeQBQVVfeXFMTlVzRkZCbm5BcG1DSEpHaENHOGhIUE8zQ0liM19nMm53cXVhRzM5d3pzQkJ3bFR6NG1GWVBOUEhJQ0U3Z0d3WXR6ZmRVNld6Sm5zb3dydVVDcVVGcHFldTZuUUQ4X0lTSjJSc3R0VHZhOHM3N19iOXhQS0NoNEhtZlJEc3Q3ZkszSmhSaVE4S3ppWUFjN0stSWUxV2dRVGNIZzdCYUlvUFh1ek80TFliUnF5YmN2Z19zNDVxSVpDZDd5VkJadHQ5WThSbE5ab0pqMFR0eG91Y2RGaEpyOFFaZGNobUsx?oc=5" rel="noopener">Wealthtech startup ZFunds raises Rs 50 crore to scale its AI tool, add insurance and launch PMS platform</a><small>Google News · AI startup funding / Indian Startup News · 12월 12일 15:29</small></li><li><a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxPTDlpTHRydlp0UE55T1p5bU55VGFrTVl3VmhvZDdPY2JVMVZKWnpKSHZpUG9INDVyVVhBOEY2bkh6ejNYX25yQnd2aGdrczdHbWlQM0s4SDdMclk3MmZvWjc0VGlubUVYdXFvLUIzbklLbHlaamdOR0lvN2Y1UzZPeEpBby1fRHZIamczZ3VZbzdFWmk3ME1GejZXdGVMb3hGekZ0dC11RURCN2FQc0draWxEOWFrTUpPa1VuN1c0SXFPX2dOTGlyMVBEdVJDOFRhTTlMN2NpWjRVaDExLW1XbVFR0gHiAUFVX3lxTE9MOWlMdHJ2WnRQTnlPWnltTnlUYWtNWXdWaG9kN09jYlUxVkpaekpIdmlQb0g0NXJVWEE4RjZuSHp6M1hfbnJCd3ZoZ2tzN0dtaVAzSzhIN0xyWTcyZm9aNzRUaW5tRVh1cW8tQjNuSUtseVpqZ05HSW83ZjVTNk94SkFvLV9EdkhqZzNndVlvN0VaaTcwTUZ6Nld0ZUxveEZ6RnR0LXVFREI3YVBzR2tpbEQ5YWtNSk9rVW43VzRJcU9fZ05MaXIxUER1UkM4VGFNOUw3Y2laNFVoMTEtbVdtUVE?oc=5" rel="noopener">Funding and acquisitions in Indian startups this week [Dec 07- Dec 12]</a><small>Google News · AI startup funding / Entrackr · 12월 12일 15:16</small></li><li><a href="https://www.bloter.net/news/articleView.html?idxno=681198" rel="noopener">美 연준 당국자들, 인플레 경계 지속…추가 금리인상 필요성 제기</a><small>블로터 · 12월 12일 15:00</small></li><li>🔝 <a href="https://www.bloter.net/news/articleView.html?idxno=681173" rel="noopener">우리카드, 배민 품고 PLCC 라인업 강화…일상 결제 수요 &#x27;공략&#x27;</a><small>블로터 · 12월 12일 13:00</small></li><li><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxOeU5kaXdlWWR6cFBDUF9DOUtqcElUNnBPTDB6SXRXVFB4Mmd0eEJXM01xd0ozcUs1Z0VGVkRHeXIyT3ZVa2NfcGwteXZWTTVLMGs3NGlYM0VuNWM1V214c3Robm1KSWliempQZHNueEFtN3hYZUhwZllGbGtDRHdFTTQxMlRNb0EtS2FaSkFINFcwLUhmQU1RUWVOUQ?oc=5" rel="noopener">From Navi To Raphe mPhibr — Indian Startups Raised About $410 Mn This Week</a><small>Google News · AI startup funding / Inc42 · 12월 12일 12:30</small></li><li><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFB0TkFLamdVNTZINWxiZ3YwTm9VQjg3blEzaWJLWjhwWkt1MVlkOTA5czFQcFJPaDQ3OFVHeXdzNXFZUkFUZ09MOXl0M3BtZDA2Q24zRXNIMG5RSUVFOUt4bzk1NkVxMV85QThsdg?oc=5" rel="noopener">[인터뷰] “한계 상황에 빠진 벤처기업은 법인파산으로 질서 있는 퇴장해야”</a><small>Google News · 스타트업 투자 / 브랜드뉴스 · 12월 12일 11:51</small></li><li><a href="https://news.hada.io/topic?id=38842" rel="noopener">Portable Markdown - PDF의 대안</a><small>GeekNews · 12월 12일 11:31</small></li><li><a href="https://zdnet.co.kr/view/?no=20261212112242" rel="noopener">기지국 끊겨도 위성으로 전환...LTE 음성통화 핸드오버 첫 시연</a><small>ZDNet Korea · 12월 12일 11:22</small></li><li><a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxQSHFhTmd4aXlwdTEyR1duZEVDNlVTcjJ6SHN5S2YxR1gyaGtUTVBrQjh6VkxqaEhTcE5MczBYTUo4dDBBelBqWE1rSzNrS28zVFBVWmJLNjRkNzNjRFgwejJsQ3JNTjRjTVdxdWFDS1Fzbm83WFV0d0RjQmRlMzh3S1dicnl3bDl4SFE2c0dxX0NONFd5TUo5M3BpVHk3TERWaWZDRW5vX3Zsb2lIdElPQWJ3OXpEWjNyRG55cA?oc=5" rel="noopener">DeepSeek’s Ambitious IPO: Chinese AI Startup Aims for $250 Billion Valuation by Next Year</a><small>Google News · AI startup funding / Observer Voice · 12월 12일 11:15</small></li><li><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE52anN0czBSN00tdTNVMDdvMFdGLTNxRjQ4UmZYRm1NYVRtaldCcFNVRWNrX2Q0OHQ3cTdDT3VZaGJ2Q3hIVmpMQVl2MFJJREtXSEVpU3ZzLXVQV0trZkY0dzdUZ1M3WU9j?oc=5" rel="noopener">스타트업 창업자 75% &quot;내년 비관&quot;…규제 완화, 자금 지원 제쳐</a><small>Google News · 스타트업 투자 / 동행일보 · 12월 12일 11:07</small></li><li><a href="https://zdnet.co.kr/view/?no=20261212110241" rel="noopener">&quot;AI 경쟁력, 데이터센터 용량보다 운영이 좌우&quot;</a><small>ZDNet Korea · 12월 12일 11:02</small></li><li><a href="https://www.bloter.net/news/articleView.html?idxno=681165" rel="noopener">나란히 미국 버거 들여왔는데…쉐이크쉑과 파이브가이즈의 다른 길</a><small>블로터 · 12월 12일 11:00</small></li><li><a href="https://zdnet.co.kr/view/?no=20261212103434" rel="noopener">GSMA, 금융사기 막아낼 AI 기업에 상금 걸었다</a><small>ZDNet Korea · 12월 12일 10:34</small></li><li><a href="https://news.hada.io/topic?id=38839" rel="noopener">AI 네이티브 기업에 ‘괴짜 발명가’가 필요한 이유</a><small>GeekNews · 12월 12일 10:20</small></li><li><a href="https://news.google.com/rss/articles/CBMiV0FVX3lxTFBDNTI1SUJzOVkwNFc5d21kVnBXaTY4bUJZbmxVSUJBcmFGemN0eWVySktUcGFoeEx4eGFiaVZGLXRsMkFjQ0NqcGFpSHVSSmJQRy1WdC1xMA?oc=5" rel="noopener">[이번주투자] 코넥티브 100억‧어사이드는 80억 시드 확보했다</a><small>Google News · 스타트업 투자 / 스타트업레시피 · 12월 12일 10:00</small></li><li><a href="https://news.hada.io/topic?id=38837" rel="noopener">unslop-anything - AI 티가 나는 UI를 찾아 고치는 에이전트 스킬</a><small>GeekNews · 12월 12일 09:30</small></li><li><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE9wTDYyd0RWOV9obkNlemQxbEtKTU1oc2RUVkh1VFZnamdWWUdTTU5UTnJJVmVFVWVRcEtWQkpucmZRcGRPWTl2NTFKODQ1N1ZYRUtOaTB3X09CVVJZTDcwWXlmU1lxYXZKRXB5dFY2ek4zUFdVMmNzSg?oc=5" rel="noopener">New Crypto Startups Fall to 291 in 2026 From 3,170 in 2022, Data Show</a><small>Google News · AI startup funding / Wisevoter · 12월 12일 09:15</small></li><li><a href="https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/" rel="noopener">Zoox co-founder’s newest project is a shape-shifting delivery robot</a><small>TechCrunch · 12월 12일 09:11</small></li><li><a href="https://news.hada.io/topic?id=38835" rel="noopener">보여주기식 정형 검증</a><small>GeekNews · 12월 12일 09:02</small></li><li><a href="https://www.etnews.com/20261211000242" rel="noopener">로봇도 &#x27;24시간 근무&#x27; 준비…배터리 자동교체 기술 개발 활발</a><small>전자신문 · 12월 12일 09:00</small></li><li><a href="https://news.hada.io/topic?id=38833" rel="noopener">IBM, HashiCorp 사고 관련 소통 금지</a><small>GeekNews · 12월 12일 08:32</small></li><li><a href="https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video" rel="noopener">Google’s SynthID Detector is checking for C2PA metadata now</a><small>The Verge · 12월 12일 08:13</small></li><li><a href="https://arstechnica.com/gadgets/2026/12/discord-is-ditching-electron-for-a-new-rust-based-client/" rel="noopener">Discord is ditching Electron for a new Rust-based client</a><small>Ars Technica · 12월 12일 07:24</small></li><li><a href="https://news.hada.io/topic?id=38830" rel="noopener">Pi용 유료 모델 게이트웨이 Radius 정식 출시</a><small>GeekNews · 12월 12일 06:42</small></li><li><a href="https://news.hada.io/topic?id=38829" rel="noopener">France24, 이란이 Starlink로 미군을 겨냥하고 있음을 입증</a><small>GeekNews · 12월 12일 06:39</small></li><li><a href="https://portablemarkdown.com" rel="noopener">Portable Markdown – A PDF Alternative</a><small>Hacker News · 12월 12일 06:32</small></li><li><a href="https://twitter.com/GergelyOrosz/status/2131474363119800642" rel="noopener">IBM banning communications about HashiCorp incident</a><small>Hacker News · 12월 12일 05:17</small></li><li><a href="https://twitter.com/jcenters/status/2131159012800626885" rel="noopener">Claude suspected I was removing DRM from Kindle books I own and shut itself down</a><small>Hacker News · 12월 12일 01:36</small></li><li><a href="https://www.producthunt.com/products/roma-2" rel="noopener">Roma</a><small>Product Hunt · 12월 12일 00:47</small></li><li><a href="https://earendil.com/posts/radius/" rel="noopener">Radius</a><small>Hacker News · 12월 11일 23:57</small></li><li><a href="https://cryptography-letter.ai" rel="noopener">A Statement from Cryptography Researchers</a><small>Hacker News · 12월 11일 22:13</small></li><li><a href="https://arstechnica.com/security/2026/12/the-passport-data-of-world-leaders-was-exposed-by-flaws-in-border-systems/" rel="noopener">The passport data of world leaders was exposed by flaws in border systems</a><small>Ars Technica · 12월 11일 20:00</small></li></ul></details><details class="group"><summary>★★ 2점 <span class="count">23</span></summary><ul><li><a href="https://news.hada.io/topic?id=38846" rel="noopener">Show HN: 아이들을 위해 직접 만든 레트로 게임 콘솔</a><small>GeekNews · 12월 12일 16:33</small></li><li><a href="https://zdnet.co.kr/view/?no=20261212160444" rel="noopener">윤지원 SDT 대표 &quot;대규모 인프라, 검증거쳐 단계별로 구축해야&quot;</a><small>ZDNet Korea · 12월 12일 16:04</small></li><li><a href="https://news.hada.io/topic?id=38844" rel="noopener">Cosmopolitan v5.0 - C/C++ 크로스플랫폼 실행을 위한 표준 호환성과 메모리 성능 개선</a><small>GeekNews · 12월 12일 15:35</small></li><li><a href="https://news.hada.io/topic?id=38843" rel="noopener">과학 논문에서 보고되지 않은 난수 생성 탐지하기</a><small>GeekNews · 12월 12일 14:34</small></li><li><a href="https://zdnet.co.kr/view/?no=20261212141355" rel="noopener">이재용 회장 장녀 이원주씨, 구글 본사 입사</a><small>ZDNet Korea · 12월 12일 14:13</small></li><li><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxQeG5Kc2JWYS1IcVdKNDhnVkd6akJWR1pmdjZ2SWFtbGJHZ2RrRGM4UHdhZUdmcmtmRDc1ajZ4RG9SSFNVZ3c0aC03dy1hQ0ZIM0tCOFg1VE9JVlBzRGJPcWZ4eERKWDFqMUlJeVlycXN3d0hraE1FV3FBOTZhazdfVjdMUTJmUGlYQkJGZGpqcG9QTEVKWTZNRG1RaGI2N1hrenR3RWozQnR5SU9pNi1TdGFlVS1ycW8?oc=5" rel="noopener">The Jensen Shockwave: How Nvidia’s CEO Resignation Threatens to Freeze the AI Startup Ecosystem</a><small>Google News · AI startup funding / Vocal · 12월 12일 13:10</small></li><li><a href="https://www.etnews.com/20261212000031" rel="noopener">이재용 장녀 이원주, 첫 직장은 구글…삼성 &#x27;경쟁자이자 고객사&#x27; 택했다</a><small>전자신문 · 12월 12일 13:08</small></li><li><a href="https://zdnet.co.kr/view/?no=20261212002955" rel="noopener">넥슨 ‘마비노기 모바일’ 시즌3…&quot;콘텐츠 더 자주, 반복 파밍 부담은 낮게&quot;</a><small>ZDNet Korea · 12월 12일 11:11</small></li><li><a href="https://zdnet.co.kr/view/?no=20261212073226" rel="noopener">아이폰 에어2가 마지막…초슬림 아이폰 단종설 솔솔</a><small>ZDNet Korea · 12월 12일 11:07</small></li><li><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE1OaEk4M3lFQVRGTHVhMkloNTE0QU5DRmJEQW5vbGNFOEFrbl9iMVFkY25rcUZCUEFXNWxsblJjbWxORW5CeFV6VDlSMlpZYWpGZlVzbzlOUUJ0aDJ6WU1ZOGUyNlZ4Q1VvN2pz?oc=5" rel="noopener">시제품은 만들었는데, 사업은?…창업기업이 마주한 ‘3가지 과제’</a><small>Google News · 스타트업 투자 / 산학뉴스 · 12월 12일 10:42</small></li><li><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5BZ1U5cTJrajZjaGdOQXdGYXgtSy1NMGFSTElUN1FRbXM0UzlaSTVBYU03RmtKQV90ekFESUJsZlRqNlNIQWtmWkZBTnJ3S2ZMOUkxNHZ5T3JOY2ZPMTdKdnlRVkFwdlF4cTFXVw?oc=5" rel="noopener">핀테크 스타트업 264곳 키운 카카오뱅크…&#x27;AI 금융 혁신&#x27;에 속도</a><small>Google News · 스타트업 투자 / 미래경제 · 12월 12일 10:30</small></li><li><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE9pTEIyNnV1bjl5MWhMS2NnS0lOX3ZpMHZLWnVSYW9WT2lUNkhsS3BWZS1ldWdUZ1FuVlZjSnVxRjNta1RfQjRuNGFxZlhxUi1YWmJpMmVtYkEtNVhfLTJZSkhGWGg5eVpQMy1GOTUycVJ6QUE?oc=5" rel="noopener">달라지는 산업·생활 패러다임에 이어진 투자 열기</a><small>Google News · 스타트업 투자 / 마켓인 · 12월 12일 09:10</small></li><li><a href="https://news.hada.io/topic?id=38836" rel="noopener">1.111B Class .xyz 도메인, 연간 약 1달러의 숫자 전용 도메인</a><small>GeekNews · 12월 12일 09:05</small></li><li><a href="https://www.bloter.net/news/articleView.html?idxno=681121" rel="noopener">피앤에스로보틱스, 美 병원서 워크봇 문의…내년 공급 가능성</a><small>블로터 · 12월 12일 09:00</small></li><li><a href="https://news.google.com/rss/articles/CBMiV0FVX3lxTE1xbXRoeFJLREpkNW1YUkZkTFEwUWROczVTY0FGUENnUEM0U1gxWHV6QjVkRzFnT21WaElkTDcxTkVVMTQ3OC05QVltWm5YNzZxaF9RXzRqWQ?oc=5" rel="noopener">AI 하이 투자 유치로 짚어본 베트남 AI 투자 성적표</a><small>Google News · 스타트업 투자 / 스타트업레시피 · 12월 12일 09:00</small></li><li><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBKVm5xcC16TzNHTC0xS0NfSVJWaVpBTG1GYS1HTUxsREVRMTJ2RmpvZE1MMGhPUl9MVERJUFF4NGdsUndMem1pNWcxV01TQzAxdmlLcmhTVmM4ZHdOSXkxSmxaZEMtOHBUNm9Tcg?oc=5" rel="noopener">스타트업과 함께 성장한 디엘지...다음 목표는 글로벌[부티크펌 스토리]</a><small>Google News · 스타트업 투자 / 한경매거진 · 12월 12일 08:54</small></li><li><a href="https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/" rel="noopener">Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)</a><small>Simon Willison · 12월 12일 08:52</small></li><li><a href="https://news.hada.io/topic?id=38834" rel="noopener">jank가 ClojureNative로 이름을 변경함</a><small>GeekNews · 12월 12일 08:35</small></li><li><a href="https://arstechnica.com/health/2026/12/report-healthcare-ceos-made-17m-on-average-last-year-a-19-increase/" rel="noopener">As medical bills crush Americans, healthcare CEOs take home $4.3B: Report</a><small>Ars Technica · 12월 12일 07:44</small></li><li><a href="https://moreisdifferent.blog/p/detecting-random-number-generator" rel="noopener">Detecting unreported random number generation in scientific papers</a><small>Hacker News · 12월 12일 06:40</small></li><li><a href="https://simonwillison.net/2026/Dec/11/datasette-graphql/" rel="noopener">datasette-graphql 3.2a0</a><small>Simon Willison · 12월 12일 06:16</small></li><li><a href="https://jank-lang.org/blog/2026-12-11-clojurenative/" rel="noopener">Jank is being renamed to ClojureNative</a><small>Hacker News · 12월 12일 03:53</small></li><li><a href="https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/" rel="noopener">MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead</a><small>Hacker News · 12월 12일 03:09</small></li></ul></details><details class="group"><summary>★ 1점 <span class="count">25</span></summary><ul><li><a href="https://zdnet.co.kr/view/?no=20261212170015" rel="noopener">한국정보보호학회, 이정현 숭실대 교수 새 회장 추인</a><small>ZDNet Korea · 12월 12일 17:00</small></li><li><a href="https://zdnet.co.kr/view/?no=20261212162701" rel="noopener">한국정보처리학회, &#x27;2026 운당학술상 시상 및 송년회&#x27; 성료</a><small>ZDNet Korea · 12월 12일 16:27</small></li><li><a href="https://www.wired.com/story/sportsmans-warehouse-promo-code/" rel="noopener">Sportsman&#x27;s Warehouse Promo Code: Save in December 2026</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://www.wired.com/story/booking-com-promo-code/" rel="noopener">Booking.com Promo Codes: 20% Off | December 2026</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://www.wired.com/story/anker-solix-discount-code/" rel="noopener">Anker Solix Discount Code: 5% Off</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://www.wired.com/story/lowes-promo-code/" rel="noopener">Lowe’s Promo Codes and Deals: Up to $300 Off Appliances</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://www.wired.com/story/reebok-discount-code/" rel="noopener">Reebok Discount Code: 15% Off: December 2026</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://www.wired.com/story/adorama-promo-code/" rel="noopener">Adorama Camera Coupon Codes &amp; Promo Codes: December 2026</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://www.wired.com/story/staples-promo-codes/" rel="noopener">Staples Promo Codes 40% Off in December 2026</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://www.wired.com/story/uber-eats-promo-code/" rel="noopener">Uber Eats Promo Codes: $15 Off│December 2026</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://www.wired.com/story/we-vibe-discount-code/" rel="noopener">We-Vibe Discount Codes and Deals: Up to 60% Off</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://www.wired.com/story/irobot-promo-code/" rel="noopener">iRobot Promo Code: 15% Off</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://www.wired.com/story/walgreens-photo-coupon/" rel="noopener">Walgreens Photo Coupons: Up to 70% Off This December 2026</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://www.wired.com/story/blue-apron-coupon/" rel="noopener">50% Off Blue Apron Promo Codes | December 2026</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://www.wired.com/story/ancestry-coupon-codes/" rel="noopener">Ancestry Coupons│50% Off│December 2026</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://www.wired.com/story/herman-miller-promo-code/" rel="noopener">Herman Miller Promo Codes: 40% Off December 2026</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://www.wired.com/story/castlery-promo-code/" rel="noopener">Castlery Promo Codes: $600 Off for December 2026</a><small>WIRED · 12월 12일 15:00</small></li><li><a href="https://zdnet.co.kr/view/?no=20261212104328" rel="noopener">[포토] &#x27;2026년 한국정보보호학회 송년회 및 제37차 정기총회&#x27;</a><small>ZDNet Korea · 12월 12일 14:44</small></li><li><a href="https://zdnet.co.kr/view/?no=20261212143415" rel="noopener">[동정] 권현준 우주청 차장, KAI 등과 &quot;사랑의 김장 나눔&quot;</a><small>ZDNet Korea · 12월 12일 14:34</small></li><li><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE12NVl2RGl4bDFQMmZyUlhMLUlKRENXZHVHYzRzcGFlTlI5TEJudWJmOFFlVzZRbndFbXlGRkpCQUZvRlVNUFEybFJhOFMwYTh3X3l4OG5ySXBnOTdQYWdYa1o5Y3I0YVJVN0V2R1pZZDdVVnJNa3ZRWUZ3?oc=5" rel="noopener">혁신적인 스타트업 생태계 조성.</a><small>Google News · 스타트업 투자 / Vietnam.vn · 12월 12일 12:51</small></li><li><a href="https://www.etnews.com/20261210000487" rel="noopener">나이 들수록 목이 가늘어진다면 의심해야…“치매·알츠하이머 발병 위험 신호”</a><small>전자신문 · 12월 12일 11:30</small></li><li><a href="https://zdnet.co.kr/view/?no=20261211170814" rel="noopener">[오티티세이] 송혜교·공유의 무대 뒤, 가부키 ‘국보’의 무대 위</a><small>ZDNet Korea · 12월 12일 10:29</small></li><li><a href="https://www.etnews.com/20261212000006" rel="noopener">타이타닉 침몰 전 태어난 세계 최고령 할머니, 117세로 별세</a><small>전자신문 · 12월 12일 09:16</small></li><li><a href="https://news.hada.io/topic?id=38831" rel="noopener">HN 다크 모드 지원 요청</a><small>GeekNews · 12월 12일 07:31</small></li><li><a href="https://www.etnews.com/20261211000330" rel="noopener">李, &#x27;우회파병론&#x27; 직격…&#x27;종전 등&#x27; 조건 빼버린 정청래 “재검토”에 반박</a><small>전자신문 · 12월 12일 05:59</small></li></ul></details></div></details>
+<details class="fold"><summary>🩺 수집 현황</summary><div class="fold-body"><p class="meta">원본 150건 → 중복 3건 · 이전 브리핑 49건 제외 → 신규 98건</p><ul class="stats"><li><span>Hacker News</span><span>15건</span></li><li><span>TechCrunch</span><span>7건</span></li><li><span>The Verge</span><span>10건</span></li><li><span>Ars Technica</span><span>14건</span></li><li><span>WIRED</span><span>15건</span></li><li><span>MIT Technology Review</span><span>4건</span></li><li><span>Product Hunt</span><span>2건</span></li><li><span>Stratechery</span><span>2건</span></li><li><span>OpenAI News</span><span>1건</span></li><li><span>Google AI Blog</span><span>0건</span></li><li><span>Hugging Face Blog</span><span>0건</span></li><li><span>Simon Willison</span><span>3건</span></li><li><span>GeekNews</span><span>15건</span></li><li><span>전자신문</span><span>12건</span></li><li><span>ZDNet Korea</span><span>15건</span></li><li><span>블로터</span><span>13건</span></li><li><span>바이라인네트워크</span><span>1건</span></li><li><span>플래텀</span><span>1건</span></li><li><span>Google News · AI startup funding</span><span>10건</span></li><li><span>Google News · 스타트업 투자</span><span>10건</span></li></ul></div></details>
+<footer><nav class="pagenav"><a class="navbtn" href="../../2026/12/2026-12-12-0700.html">← 이전 브리핑</a><a class="navbtn" href="../../index.html">모아보기</a><!--next--></nav><p class="gen">생성 2026-12-12 18:00 KST · <a href="https://github.com/astronaut7165/morning-brief/blob/main/vault/raw/2026/12/2026-12-12-1800.md">마크다운 원본</a></p></footer>
+</main>
+</body>
+</html>
